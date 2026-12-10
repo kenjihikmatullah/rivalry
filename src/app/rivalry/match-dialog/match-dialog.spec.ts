@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
 import type { Match } from '../match';
+import { MatchData } from '../match-data';
 import { MatchDialog } from './match-dialog';
 
 const rio: Match = {
@@ -138,6 +139,22 @@ describe('MatchDialog', () => {
       expect(link?.rel).toBe('noopener noreferrer');
     },
   );
+
+  it.each([
+    ['london-2012', 'ytjD4f_I0sc'],
+    ['rio-2016', 'Hf-n1yfd8II'],
+    ['birmingham-2018', 'NVluiq7hLg8'],
+  ])('shows the supplied YouTube video for %s', async (matchId, videoId) => {
+    const { matches, featuredMatchIds } = TestBed.inject(MatchData);
+    const match = matches.find(({ id }) => id === matchId)!;
+    const { dialog } = await render(match, featuredMatchIds.includes(matchId));
+    const url = `https://www.youtube.com/watch?v=${videoId}`;
+
+    const link = [...dialog.querySelectorAll('a')].find((anchor) =>
+      anchor.textContent.includes('Watch match on YouTube'),
+    );
+    expect(link?.href).toBe(url);
+  });
 
   it.each([
     'javascript:alert(1)',

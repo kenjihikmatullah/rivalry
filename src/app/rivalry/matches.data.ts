@@ -603,6 +603,7 @@ const entries: readonly MatchEntry[] = [
     ],
     venue: 'Wembley Arena, London',
     durationMinutes: 79,
+    videoUrl: 'https://www.youtube.com/watch?v=ytjD4f_I0sc',
     highlight:
       'Lee took the first game and the decider reached 19–19, but Lin won the last 2 points to retain Olympic gold.',
     source: {
@@ -720,6 +721,7 @@ const entries: readonly MatchEntry[] = [
     ],
     venue: 'Riocentro Pavilion 4, Rio de Janeiro',
     durationMinutes: 83,
+    videoUrl: 'https://www.youtube.com/watch?v=Hf-n1yfd8II',
     highlight:
       'Lee recovered from a game down and took the final 2 points at 20–20 to beat Lin for the first time at the Olympics.',
     source: {
@@ -780,6 +782,7 @@ const entries: readonly MatchEntry[] = [
     ],
     venue: 'Arena Birmingham',
     durationMinutes: 52,
+    videoUrl: 'https://www.youtube.com/watch?v=NVluiq7hLg8',
     highlight:
       'Lin won their 40th and final meeting in straight games, ending the rivalry with a 28–12 lead.',
     source: {
