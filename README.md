@@ -1,59 +1,31 @@
-# AcrossTheNet
+# Across the Net
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+A single-page fan retrospective on Lee Chong Wei and Lin Dan, with 40 sourced matches from 2004–2018. It runs entirely in the browser: no router, server-side rendering, backend, or live data requests.
 
-## Development server
+## Run locally
 
-To start a local development server, run:
-
-```bash
-ng serve
+```sh
+npm ci
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open [localhost:4200](http://localhost:4200/).
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```sh
+npm test -- --watch=false
+npm run build -- --configuration production
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+The static production files are in `dist/across-the-net/browser/`.
 
-```bash
-ng generate --help
-```
+## How the Angular pieces fit
 
-## Building
+- `src/app/app.ts` injects `MatchData`, derives the overall record, and holds the selected match in a signal.
+- The archive keeps its filters in a signal and computes the visible matches. Filtering never changes the overall record.
+- Featured cards and archive rows open the same match dialog.
 
-To build the project run:
+## Update a match
 
-```bash
-ng build
-```
+Edit the entry in [`src/app/rivalry/matches.data.ts`](src/app/rivalry/matches.data.ts), cite the evidence, and rerun the tests. Scores are ordered `[Lee, Lin]`; keep the partial last game for a match that ended in retirement. Leave an unverified date, venue, or duration unset rather than guessing. See the [source notes](docs/match-sources.md) for the archive’s conventions and reconciliations.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+The London 2012, Rio 2016, and Birmingham 2018 entries can each take a `videoUrl` in the form `https://www.youtube.com/watch?v=VIDEO_ID`. Add one only after verifying that it points to the featured match. Without a URL, **Watch match** stays disabled.

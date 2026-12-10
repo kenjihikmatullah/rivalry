@@ -1,5 +1,26 @@
-<main class="mx-auto max-w-content px-6 py-16 sm:py-24">
-  <p class="mb-4 text-sm font-semibold tracking-widest text-accent uppercase">2004–2018</p>
-  <h1 class="text-4xl font-bold tracking-tight sm:text-6xl">Across the Net</h1>
-  <p class="mt-4 text-xl text-muted">Lee Chong Wei vs. Lin Dan</p>
+<main>
+  <app-rivalry-hero [total]="record().total" />
+  <div class="mx-auto max-w-content px-4 md:px-6">
+    <app-head-to-head [record]="record()" />
+    <app-featured-matches [matches]="featured" (matchSelected)="openMatch($event)" />
+    <app-match-archive [matches]="matches" (matchSelected)="openMatch($event)" />
+  </div>
 </main>
+<footer class="mx-auto max-w-content px-4 py-8 text-sm text-muted md:px-6">
+  <div class="flex flex-wrap justify-between gap-x-6 gap-y-2">
+    <p>Across the Net · 2004–2018</p>
+    <a
+      class="text-ink underline underline-offset-4 hover:text-accent"
+      href="https://bwfbadminton.com/players/head-to-head/?t1p1=50906&amp;t2p1=50152"
+      >BWF head-to-head record</a
+    >
+  </div>
+</footer>
+
+@if (selectedMatch(); as match) {
+  <app-match-dialog
+    [match]="match"
+    [featured]="featuredIds.includes(match.id)"
+    (closed)="closeMatch()"
+  />
+}

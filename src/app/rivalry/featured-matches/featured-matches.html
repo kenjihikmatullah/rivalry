@@ -1,0 +1,45 @@
+<section class="story-section" aria-labelledby="featured-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">{{ matches().length }} defining matches</p>
+      <h2 id="featured-title" class="section-title">The margins<br />were everything.</h2>
+    </div>
+    <p class="max-w-md text-muted">
+      Olympic gold, an Olympic comeback, and the final chapter. Each match asked something different
+      of them.
+    </p>
+  </div>
+
+  <div class="grid gap-px border border-line bg-line md:grid-cols-3">
+    @for (match of matches(); track match.id) {
+      <article class="relative flex flex-col bg-court p-5 hover:bg-panel sm:p-6">
+        <p
+          class="flex flex-wrap justify-between gap-x-3 text-xs tracking-wide text-muted uppercase"
+        >
+          <time [attr.datetime]="match.dateIso">{{ match.dateIso | date: 'dd MMM yyyy' }}</time>
+          <span>{{ match.tournament }} · {{ match.round }}</span>
+        </p>
+        <h3 class="mt-5 mb-3 font-serif text-2xl leading-tight">
+          <button
+            #opener
+            type="button"
+            class="cursor-pointer text-left before:absolute before:inset-0 before:content-[''] focus-visible:outline-none focus-visible:before:outline-2 focus-visible:before:-outline-offset-2 focus-visible:before:outline-accent"
+            aria-haspopup="dialog"
+            [attr.data-featured-match]="match.id"
+            (click)="matchSelected.emit({ match, trigger: opener })"
+          >
+            {{ titles[match.id] ?? match.tournament }}
+            <span class="sr-only"> — open match details</span>
+          </button>
+        </h3>
+        <p class="mb-5 text-muted">{{ match.highlight }}</p>
+        <p
+          class="mt-auto flex flex-wrap justify-between gap-2 border-t border-line pt-3 text-sm font-bold"
+        >
+          <span>{{ gameScore(match) }}</span>
+          <span class="text-accent">{{ match.winner === 'lee' ? 'Lee wins' : 'Lin wins' }}</span>
+        </p>
+      </article>
+    }
+  </div>
+</section>

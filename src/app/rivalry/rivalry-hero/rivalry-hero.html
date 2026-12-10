@@ -1,0 +1,85 @@
+<header class="mx-auto w-full max-w-content px-4 pt-4 md:px-6 md:pt-9">
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-x-4 md:mb-6">
+    <p class="text-xs font-extrabold tracking-[0.15em] uppercase">
+      A fan retrospective · badminton
+    </p>
+    <a
+      class="inline-flex min-h-11 items-center gap-2.5 font-bold text-accent hover:underline"
+      href="#every-match"
+    >
+      Every match <span aria-hidden="true">↓</span>
+    </a>
+  </div>
+
+  <div
+    class="relative isolate grid w-full grid-cols-1 items-center md:aspect-[1920/729] md:min-h-80"
+  >
+    <div class="hero-art relative md:absolute md:inset-x-0 md:top-0 md:-z-10">
+      <img
+        class="hero-photo block h-auto w-full"
+        ngSrc="rivalry/london-2012-rivalry.webp"
+        width="1920"
+        height="729"
+        priority
+        alt="Lee Chong Wei and Lin Dan facing each other across the court during the London 2012 Olympic final"
+      />
+    </div>
+
+    <div class="z-0 px-4 pb-5 md:px-[clamp(2rem,6vw,5.5rem)] md:pt-5">
+      <div
+        class="hero-eyebrow flex flex-wrap items-baseline gap-x-2 text-xs font-bold tracking-[0.16em] uppercase"
+      >
+        <h1>Across the Net</h1>
+        <span><span aria-hidden="true">·</span> 2004–2018</span>
+      </div>
+      <p class="hero-display mt-3 mb-4 md:mt-4 md:mb-5">
+        <span class="block">Two greats.</span> One enduring rivalry.
+      </p>
+      <div
+        class="flex flex-wrap items-center gap-x-2 gap-y-2 text-sm sm:text-[0.95rem] md:gap-x-6 md:text-base"
+      >
+        <span class="inline-flex items-center gap-2 whitespace-nowrap text-lee">
+          <img
+            class="h-auto w-5 shrink-0 outline outline-white/60 sm:w-6"
+            ngSrc="rivalry/flag-malaysia.svg"
+            width="28"
+            height="14"
+            alt="Malaysia"
+          />
+          <strong>Lee Chong Wei</strong>
+        </span>
+        <span class="font-serif italic text-ink">vs.</span>
+        <span class="inline-flex items-center gap-2 whitespace-nowrap text-lin">
+          <img
+            class="h-auto w-5 shrink-0 outline outline-white/60 sm:w-6"
+            ngSrc="rivalry/flag-china.svg"
+            width="27"
+            height="18"
+            alt="China"
+          />
+          <strong>Lin Dan</strong>
+        </span>
+      </div>
+      <p class="hero-subtitle mt-3 text-[0.95rem] md:text-base">
+        {{ total() }} meetings across 14 years.<br />
+        A rivalry shaped by speed, nerve, and respect.
+      </p>
+    </div>
+
+    <p class="px-4 pb-3 text-xs leading-relaxed text-muted md:self-end md:text-right">
+      Photo:
+      <a
+        class="text-ink underline underline-offset-2 hover:text-accent"
+        href="https://commons.wikimedia.org/wiki/File:Mens_Singles_Badminton_Final,_London_2012_(7758890090).jpg"
+        >Antony Stanley (Wikimedia Commons)</a
+      >
+      ·
+      <a
+        class="text-ink underline underline-offset-2 hover:text-accent"
+        href="https://creativecommons.org/licenses/by-sa/2.0/"
+        >CC BY-SA 2.0</a
+      >
+      · Resized and converted to WebP; color adjusted in display.
+    </p>
+  </div>
+</header>

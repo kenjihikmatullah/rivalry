@@ -1,0 +1,130 @@
+<section
+  id="every-match"
+  tabindex="-1"
+  class="story-section scroll-mt-6"
+  aria-labelledby="archive-title"
+>
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">The archive</p>
+      <h2 id="archive-title" class="section-title">Every Match</h2>
+    </div>
+    <p class="max-w-md text-muted">
+      Explore all {{ matches().length }} official meetings. Open a match for the full score, a
+      highlight, and sources.
+    </p>
+  </div>
+
+  <fieldset class="mb-5 flex flex-wrap items-end gap-3">
+    <legend class="sr-only">Filter matches</legend>
+    <div class="grid gap-1.5">
+      <label class="eyebrow" for="year-filter">Year</label>
+      <select
+        #year
+        id="year-filter"
+        class="archive-select"
+        [value]="filters().year ?? ''"
+        (change)="setFilter('year', year.value ? +year.value : null)"
+      >
+        <option value="">All years</option>
+        @for (option of years(); track option) {
+          <option [value]="option">{{ option }}</option>
+        }
+      </select>
+    </div>
+    <div class="grid max-w-full gap-1.5">
+      <label class="eyebrow" for="tournament-filter">Tournament</label>
+      <select
+        #tournament
+        id="tournament-filter"
+        class="archive-select"
+        [value]="filters().tournament ?? ''"
+        (change)="setFilter('tournament', tournament.value || null)"
+      >
+        <option value="">All tournaments</option>
+        @for (option of tournaments(); track option) {
+          <option [value]="option">{{ option }}</option>
+        }
+      </select>
+    </div>
+    <div class="grid gap-1.5">
+      <label class="eyebrow" for="winner-filter">Winner</label>
+      <select
+        #winner
+        id="winner-filter"
+        class="archive-select"
+        [value]="filters().winner ?? ''"
+        (change)="
+          setFilter(
+            'winner',
+            winner.value === 'lee' ? 'lee' : winner.value === 'lin' ? 'lin' : null
+          )
+        "
+      >
+        <option value="">Either player</option>
+        <option value="lee">Lee Chong Wei</option>
+        <option value="lin">Lin Dan</option>
+      </select>
+    </div>
+    <button
+      id="reset-filters"
+      type="button"
+      class="min-h-11 cursor-pointer border border-control px-3 text-sm font-semibold text-accent hover:bg-panel"
+      (click)="resetFilters()"
+    >
+      Reset filters
+    </button>
+    <p role="status" class="w-full text-sm text-muted md:ml-auto md:w-auto md:self-center">
+      {{ filteredMatches().length }} {{ filteredMatches().length === 1 ? 'match' : 'matches' }}
+    </p>
+  </fieldset>
+
+  <p class="mb-2 text-xs text-muted">Game scores are shown Lee–Lin.</p>
+  @if (filteredMatches().length) {
+    <ul role="list" class="border-t border-line">
+      @for (match of filteredMatches(); track match.id) {
+        <li class="border-b border-line">
+          <button
+            #opener
+            type="button"
+            class="grid w-full cursor-pointer grid-cols-[3rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-2 py-4 text-left hover:bg-panel md:grid-cols-[4rem_minmax(0,1fr)_minmax(0,1.1fr)_8rem_1.5rem] md:gap-x-4"
+            aria-haspopup="dialog"
+            [attr.data-archive-match]="match.id"
+            (click)="matchSelected.emit({ match, trigger: opener })"
+          >
+            <span class="self-start text-base font-bold tabular-nums md:self-auto">{{
+              match.year
+            }}</span>
+            <span>
+              <strong class="block">{{ match.tournament }}</strong>
+              <span class="block text-sm text-muted">
+                {{ match.round }}{{ match.status === 'retired' ? ' · Retirement' : '' }}
+              </span>
+            </span>
+            <span class="col-start-2 flex flex-wrap gap-1.5 text-sm tabular-nums md:col-start-3">
+              @for (game of match.games; track $index) {
+                <span class="border border-line px-1.5 py-0.5">{{ game.lee }}–{{ game.lin }}</span>
+              }
+            </span>
+            <span
+              class="col-start-2 text-sm font-bold md:col-start-4"
+              [class.text-lee]="match.winner === 'lee'"
+              [class.text-lin]="match.winner === 'lin'"
+            >
+              {{ match.winner === 'lee' ? 'Lee Chong Wei wins' : 'Lin Dan wins' }}
+            </span>
+            <span
+              aria-hidden="true"
+              class="col-start-3 row-start-1 text-right text-xl text-accent md:col-start-5"
+              >↗</span
+            >
+          </button>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="border-t border-line py-6 text-muted">
+      No matches fit these filters. Reset to see every match.
+    </p>
+  }
+</section>

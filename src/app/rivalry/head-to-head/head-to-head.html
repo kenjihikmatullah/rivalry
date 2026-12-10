@@ -1,0 +1,51 @@
+@let totals = record();
+<section class="story-section" aria-labelledby="record-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">The head-to-head</p>
+      <h2 id="record-title" class="section-title">{{ totals.total }} times.<br />One edge.</h2>
+    </div>
+    <p class="max-w-md text-muted">
+      2 contrasting styles, one enduring rivalry. The final record: {{ totals.linWins }} wins for
+      Lin Dan, {{ totals.leeWins }} for Lee Chong Wei.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-2 items-center gap-5 sm:gap-8 lg:grid-cols-[1fr_1.15fr_1fr]">
+    <div>
+      <p class="font-serif text-xl sm:text-3xl">Lee Chong Wei</p>
+      <p class="text-sm text-muted">Malaysia</p>
+      <p class="my-2 text-6xl font-extrabold tracking-tighter text-lee sm:text-8xl">
+        {{ totals.leeWins }}
+      </p>
+    </div>
+    <div class="order-last col-span-2 lg:order-none lg:col-span-1">
+      <p class="eyebrow mb-3 text-center">{{ totals.total }} meetings · 2004–2018</p>
+      <div
+        id="win-chart"
+        class="h-5 border border-line bg-lin"
+        role="img"
+        [attr.aria-label]="
+          'Match wins: Lee Chong Wei ' + totals.leeWins + ', Lin Dan ' + totals.linWins
+        "
+      >
+        <div class="h-full bg-lee" [style.width.%]="leeShare()"></div>
+      </div>
+      <div class="mt-3 flex justify-between gap-2 text-sm text-muted">
+        <span
+          ><strong class="text-ink">{{ totals.leeWins }}</strong> Lee wins</span
+        >
+        <span
+          ><strong class="text-ink">{{ totals.linWins }}</strong> Lin wins</span
+        >
+      </div>
+    </div>
+    <div class="text-right">
+      <p class="font-serif text-xl sm:text-3xl">Lin Dan</p>
+      <p class="text-sm text-muted">China</p>
+      <p class="my-2 text-6xl font-extrabold tracking-tighter text-lin sm:text-8xl">
+        {{ totals.linWins }}
+      </p>
+    </div>
+  </div>
+</section>

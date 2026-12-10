@@ -1,0 +1,135 @@
+@let selected = match();
+<dialog
+  #dialog
+  aria-labelledby="match-dialog-title"
+  class="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto border border-muted/50 bg-court text-ink backdrop:bg-black/80 backdrop:backdrop-blur-xs"
+  (close)="closed.emit()"
+>
+  <div class="p-5 sm:p-9">
+    <header class="flex items-start justify-between gap-4">
+      <div>
+        <p class="text-xs font-bold tracking-widest text-accent uppercase">
+          {{ selected.year }} · {{ selected.tournament }}
+        </p>
+        <h2 id="match-dialog-title" class="mt-2 font-serif text-3xl leading-tight sm:text-4xl">
+          {{ winnerName() }} wins
+        </h2>
+        <p class="mt-1 text-muted">{{ selected.round }}</p>
+        @if (selected.status === 'retired') {
+          <p class="mt-1 text-sm text-muted">Match ended by retirement.</p>
+        }
+      </div>
+      <button
+        type="button"
+        autofocus
+        aria-label="Close match details"
+        class="grid size-11 shrink-0 cursor-pointer place-items-center border border-muted/50 text-2xl leading-none hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        (click)="dialog.close()"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+    </header>
+
+    <div class="my-6 border-y border-muted/35 py-3">
+      <table
+        class="w-full table-fixed border-separate border-spacing-x-1 border-spacing-y-1 text-sm"
+      >
+        <caption class="sr-only">
+          Per-game scores
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" class="w-2/5 text-left font-medium text-muted">Game</th>
+            <th scope="col" class="text-center leading-tight font-medium text-lee">
+              Lee Chong Wei
+            </th>
+            <th scope="col" class="text-center leading-tight font-medium text-lin">Lin Dan</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (game of selected.games; track $index) {
+            <tr>
+              <th scope="row" class="py-1.5 text-left font-semibold">
+                Game {{ $index + 1 }}
+                @if ($last && selected.status === 'retired') {
+                  <span class="block text-xs font-normal text-muted">(incomplete)</span>
+                }
+              </th>
+              <td class="bg-ink/10 p-1.5 text-center font-bold tabular-nums">{{ game.lee }}</td>
+              <td class="bg-ink/10 p-1.5 text-center font-bold tabular-nums">{{ game.lin }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <dl class="grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:gap-x-6">
+      <div class="border-b border-muted/35 pb-2.5">
+        <dt class="text-xs tracking-widest text-muted uppercase">Date</dt>
+        <dd class="mt-1">{{ (selected.dateIso | date: 'longDate') ?? 'Not verified' }}</dd>
+      </div>
+      <div class="border-b border-muted/35 pb-2.5">
+        <dt class="text-xs tracking-widest text-muted uppercase">Location / venue</dt>
+        <dd class="mt-1">{{ selected.venue ?? 'Not verified' }}</dd>
+      </div>
+      <div class="border-b border-muted/35 pb-2.5">
+        <dt class="text-xs tracking-widest text-muted uppercase">Duration</dt>
+        <dd class="mt-1">
+          {{
+            selected.durationMinutes === null
+              ? 'Not verified'
+              : selected.durationMinutes + ' minutes'
+          }}
+        </dd>
+      </div>
+      <div class="border-b border-muted/35 pb-2.5">
+        <dt class="text-xs tracking-widest text-muted uppercase">Winner</dt>
+        <dd class="mt-1">{{ winnerName() }}</dd>
+      </div>
+    </dl>
+
+    <p class="my-5 leading-relaxed">{{ selected.highlight }}</p>
+
+    @if (featured()) {
+      <div class="mb-5">
+        @if (watchUrl(); as url) {
+          <a
+            [href]="url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center gap-2 bg-accent px-4 py-2 font-bold text-court hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Watch match on YouTube <span aria-hidden="true">↗</span>
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+        } @else {
+          <button
+            type="button"
+            disabled
+            aria-describedby="match-video-note"
+            class="min-h-11 border border-muted/50 bg-ink/10 px-4 py-2 font-bold text-muted"
+          >
+            Watch match
+          </button>
+          <p id="match-video-note" class="mt-2 text-sm text-muted">Video link coming later.</p>
+        }
+      </div>
+    }
+
+    <ul class="space-y-2 text-sm">
+      @for (source of selected.sources; track source.url) {
+        <li>
+          <a
+            [href]="source.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-accent underline decoration-accent/60 underline-offset-4 hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            {{ source.label }} <span aria-hidden="true">↗</span>
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</dialog>
