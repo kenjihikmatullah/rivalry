@@ -8,13 +8,13 @@ describe('App', () => {
     }).compileComponents();
   });
 
-  it('renders the Across the Net page', async () => {
+  it('renders The Greatest Rivalry page', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelectorAll('main, [role="main"]')).toHaveLength(1);
     expect(compiled.querySelector('main h1:not([hidden])')?.textContent?.trim()).toBe(
-      'Across the Net',
+      'The Greatest Rivalry',
     );
     expect(compiled.querySelector('nav, [role="navigation"]')).toBeNull();
   });
@@ -109,6 +109,12 @@ describe('App', () => {
           [10, 21],
           [19, 21],
         ]);
+        const watchLink = [...dialog!.querySelectorAll('a')].find((link) =>
+          link.textContent.includes('Watch match on YouTube'),
+        );
+        expect(watchLink?.href, `${kind} entry point`).toBe(
+          'https://www.youtube.com/watch?v=ytjD4f_I0sc',
+        );
         contents.push(dialog?.textContent ?? '');
 
         dialog

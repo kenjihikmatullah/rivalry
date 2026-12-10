@@ -1,4 +1,4 @@
-# Across the Net
+# The Greatest Rivalry
 
 A single-page fan retrospective on Lee Chong Wei and Lin Dan, with 40 sourced matches from 2004–2018. It runs entirely in the browser: no router, server-side rendering, backend, or live data requests.
 

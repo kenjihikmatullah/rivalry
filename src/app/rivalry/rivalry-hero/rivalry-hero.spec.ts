@@ -13,7 +13,7 @@ describe('RivalryHero', () => {
     const hero = await render();
 
     expect([...hero.querySelectorAll('h1')].map((heading) => heading.textContent.trim())).toEqual([
-      'Across the Net',
+      'The Greatest Rivalry',
     ]);
     expect(hero.querySelector('a[href="#every-match"]')?.textContent).toContain('Every match');
     expect(hero.textContent).toContain('41 meetings across 14 years');
